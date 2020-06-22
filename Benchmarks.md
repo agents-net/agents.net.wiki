@@ -68,13 +68,12 @@ Intel Core i7-8550U CPU 1.80GHz (Kaby Lake R), 1 CPU, 8 logical and 4 physical c
 
 
 ```
-|         Method | Duration |        Mean |     Error |    StdDev | Ratio | RatioSD |
-|--------------- |--------- |------------:|----------:|----------:|------:|--------:|
-|   **SingleThread** |       **-1** |    **13.46 ms** |  **0.947 ms** |  **2.777 ms** |  **1.00** |    **0.00** |
-| AgentFramework |       -1 |    29.47 ms |  1.716 ms |  5.006 ms |  2.31 |    0.78 |
-|                |          |             |           |           |       |         |
-|   **SingleThread** |        **1** | **1,896.96 ms** | **26.087 ms** | **24.401 ms** |  **1.00** |    **0.00** |
-| AgentFramework |        1 | 2,004.29 ms | 38.689 ms | 36.190 ms |  1.06 |    0.02 |
+|          Method |        Mean |     Error |    StdDev |      Median | Ratio | RatioSD |
+|---------------- |------------:|----------:|----------:|------------:|------:|--------:|
+|    SingleThread | 10,624.1 ms | 210.96 ms | 251.13 ms | 10,835.2 ms |  1.00 |    0.00 |
+| ParallelForEach |    459.8 ms |  65.62 ms | 190.38 ms |    404.5 ms |  0.07 |    0.02 |
+|  AgentFramework |    354.9 ms |  33.45 ms |  95.98 ms |    332.3 ms |  0.05 |    0.01 |
+
 # File Manipulation
 This is more of a real life scenario. 2000 files are scanned from which 400 files are manipulated. Again the agent framework is compared to `Parallel.ForEach` and sequential execution and a combination of the agent framework with `Parallel.ForEach`.
 ``` ini
