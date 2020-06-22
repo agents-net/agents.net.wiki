@@ -77,3 +77,19 @@ Intel Core i7-8550U CPU 1.80GHz (Kaby Lake R), 1 CPU, 8 logical and 4 physical c
 | AgentFramework |        1 | 2,004.29 ms | 38.689 ms | 36.190 ms |  1.06 |    0.02 |
 # File Manipulation
 This is more of a real life scenario. 2000 files are scanned from which 400 files are manipulated. Again the agent framework is compared to `Parallel.ForEach` and sequential execution and a combination of the agent framework with `Parallel.ForEach`.
+``` ini
+
+BenchmarkDotNet=v0.12.1, OS=Windows 10.0.18363.900 (1909/November2018Update/19H2)
+Intel Core i7-8550U CPU 1.80GHz (Kaby Lake R), 1 CPU, 8 logical and 4 physical cores
+.NET Core SDK=3.1.101
+  [Host]     : .NET Core 3.1.1 (CoreCLR 4.700.19.60701, CoreFX 4.700.19.60801), X64 RyuJIT
+  DefaultJob : .NET Core 3.1.1 (CoreCLR 4.700.19.60701, CoreFX 4.700.19.60801), X64 RyuJIT
+
+
+```
+|                        Method |     Mean |   Error |  StdDev | Ratio | RatioSD |
+|------------------------------ |---------:|--------:|--------:|------:|--------:|
+|                  SingleThread | 333.9 ms | 6.47 ms | 5.73 ms |  1.00 |    0.00 |
+|               ParallelForEach | 106.5 ms | 2.67 ms | 7.78 ms |  0.30 |    0.02 |
+|                AgentFramework | 134.1 ms | 2.90 ms | 8.37 ms |  0.41 |    0.03 |
+| AgentFrameworkParallelForEach | 106.8 ms | 2.98 ms | 8.59 ms |  0.34 |    0.03 |
