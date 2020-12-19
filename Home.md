@@ -6,7 +6,7 @@
 
 [![Agents.Net Intro][product-screenshot]][product-homepage]
 
-Please feel free to browse around freely. For those how are new, the [Getting Started](Getting Started) guide is a good place to start. Beside that we have the [benchmarks](Benchmarks) of the current release [![NuGet][nuget-shield]][nuget-url] documented here as well.
+Please feel free to browse around freely. For those how are new, the [Getting Started](Getting-Started) guide is a good place to start. Beside that we have the [benchmarks](Benchmarks) of the current release [![NuGet][nuget-shield]][nuget-url] documented here as well.
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
