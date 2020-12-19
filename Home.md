@@ -1,9 +1,10 @@
 # Welcome to agents.net
 
+[[/images/logo.png|Agents.Net Logo]]
+
 agents.net is a .NET class library to easily build self-organizing agents based systems. But that is not all. Beside being another .NET class library it is also a programming technique like [test driven development][TDD], [behavior driven development][BDD] or [domain driven design][DDD]. It encompasses both the design and the implementation phase and can be combined with almost all other techniques mentioned before. In a sense it reduces the complexity of [object oriented programming][OOP] with all its design patterns but using only two types of classes, agents and messages. Agents in that case are the logic of the program while messages are the communication interfaces between agents. Overall programming with agents.net is **easy**, **intuitive** and **fast**.
 
 [![Agents.Net Intro][product-screenshot]][product-homepage]
-<img src="../blob/master/images/AgentsNetGif.gif"/>
 
 Please feel free to browse around freely. For those how are new, the [Getting Started](Getting Started) guide is a good place to start. Beside that we have the [benchmarks](Benchmarks) of the current release [![NuGet][nuget-shield]][nuget-url] documented here as well.
 
@@ -15,5 +16,5 @@ Please feel free to browse around freely. For those how are new, the [Getting St
 [BDD]:https://en.wikipedia.org/wiki/Behavior-driven_development
 [TDD]:https://en.wikipedia.org/wiki/Test-driven_development
 [OOP]:https://en.wikipedia.org/wiki/Object-oriented_programming
-[product-screenshot]:../blob/master/images/AgentsNetGif.gif
+[product-screenshot]:https://github.com/agents-net/agents.net/blob/master/images/AgentsNetGif.gif
 [product-homepage]:https://agents-net.github.io/
