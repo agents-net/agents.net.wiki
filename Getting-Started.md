@@ -1,5 +1,3 @@
-<script src="https://cdn.jsdelivr.net/npm/code-line"></script>
-<script>CodeLine.initOnPageLoad()</script>
 In this guide you will learn all basics that are necessary to install and use Agents.Net. Additionally while going through the guide you will learn about the basic concepts used in Agents.Net like agents, messages and so on.
 
 # Concept
@@ -47,7 +45,7 @@ dotnet add package Agents.Net
 
 ### Creating messages
 1. Create the class `HelloConsoleMessage` with the following content
-```C#
+```C# {.line-numbers}
 public class HelloConsoleMessage : Message
 {
     public HelloConsoleMessage(string message, Message predecessorMessage)
