@@ -1,3 +1,5 @@
+<script src="https://cdn.jsdelivr.net/npm/code-line"></script>
+<script>CodeLine.initOnPageLoad()</script>
 In this guide you will learn all basics that are necessary to install and use Agents.Net. Additionally while going through the guide you will learn about the basic concepts used in Agents.Net like agents, messages and so on.
 
 # Concept
@@ -20,6 +22,58 @@ To use to latest version from master use the latest NuGet package from github:
 nuget install Agents.Net -prerelease
 ```
 
+# Scenario
+[[/images/HelloWorldCommunity.png|Hello World Community]]
+
+The image above shows the scenario that we are about to implement in this guide. The illustration of the agent community was generated with the [Agents.Net.Designer][designer-website] which is currently still in its early alpha state. In this guide we will not use the designer but implement the community ourselves.
+
+The goal of the community is to print "Hello World" to the console. But it will not do it directly. Rather at the start there are two agents (`HelloAgent` and `WorldAgent`), which provide the two words for the console. The `ConsoleMessageJoiner` combines both words to the sentence "Hello World" and finally the `ConsoleMessageDisplayAgent` will print the message to the console and terminate the program.
+
+# Implementation
+<!-- Add symbol idea to implementation -->
+
+In this chapter we will implement the above defined scenario.
+
+## Preparation
+1. Create a new .NET Core Console application named "HelloWorldApp"
+2. In the directory of the HelloWorldApp.csproj execute the command
+```sh
+dotnet add package Agents.Net
+```
+3. Open the project in your favorite IDE
+
+## Implementing the community
+[[/images/ImplementHelloAgent.gif|Implementing HelloAgent]]
+
+### Creating messages
+1. Create the class `HelloConsoleMessage` with the following content
+```C#
+public class HelloConsoleMessage : Message
+{
+    public HelloConsoleMessage(string message, Message predecessorMessage)
+		: base(predecessorMessage)
+    {
+        Message = message;
+    }
+
+    public HelloConsoleMessage(string message, IEnumerable<Message> predecessorMessages)
+		: base(predecessorMessages)
+    {
+        Message = message;
+    }
+
+    public string Message { get; }
+
+    protected override string DataToString()
+    {
+        return $"{nameof(Message)}: {Message}";
+    }
+}
+```
+
+# Further Resoures
+
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
 [github-package-auth]:https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-dotnet-cli-for-use-with-github-packages#authenticating-to-github-packages
+[designer-website]:https://github.com/agents-net/agents.net.designer
