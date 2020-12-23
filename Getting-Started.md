@@ -45,7 +45,7 @@ dotnet add package Agents.Net
 
 ### Creating messages
 1. Create the class `HelloConsoleMessage` with the following content
-```C# {.line-numbers}
+```C#
 public class HelloConsoleMessage : Message
 {
     public HelloConsoleMessage(string message, Message predecessorMessage)
@@ -68,6 +68,89 @@ public class HelloConsoleMessage : Message
     }
 }
 ```
+<details>
+<summary><strong>What are messages?</strong></summary>
+<p>
+Messages are the communication/data objects that are passed between agents. Agents never interact directly with each other. All messages - except the <code>InitializeMessage</code> - have one or more predecessor messages. These are the messages that lead to actual instance. More on that later in an example. Each message can contain additional information beside their semantical one - meaning the information that is transfered by their type. In this example the <code>HelloConsoleMessage</code> has the <code>Message</code> property as an additional information. In the <code>DataToString</code> method the additional information are stringified. This is useful to have better logs - more on that later too.
+</p>
+</details>
+
+2. Create the class `WorldConsoleMessage` with the following content
+```C#
+public class WorldConsoleMessage : Message
+{
+    public WorldConsoleMessage(string message, Message predecessorMessage)
+        : base(predecessorMessage)
+    {
+        Message = message;
+    }
+
+    public WorldConsoleMessage(string message, IEnumerable<Message> predecessorMessages)
+        : base(predecessorMessages)
+    {
+        Message = message;
+    }
+
+    public string Message { get; }
+
+    protected override string DataToString()
+    {
+        return $"{nameof(Message)}: {Message}";
+    }
+}
+```
+
+3. Create the class `ConsoleMessageCreated` with the following content
+```C#
+public class ConsoleMessageCreated : Message
+{
+    public ConsoleMessageCreated(string message, Message predecessorMessage)
+		: base(predecessorMessage)
+    {
+        Message = message;
+    }
+
+    public ConsoleMessageCreated(string message, IEnumerable<Message> predecessorMessages)
+		: base(predecessorMessages)
+    {
+        Message = message;
+    }
+
+    public string Message { get; }
+
+    protected override string DataToString()
+    {
+        return $"{nameof(Message)}: {Message}";
+    }
+}
+```
+
+### Creating Agents
+1. Create the class `HelloAgent` with the following content
+```C#
+[Consumes(typeof(InitializeMessage))]
+[Produces(typeof(HelloConsoleMessage))]
+public class HelloAgent : Agent
+{
+    public HelloAgent(IMessageBoard messageBoard) : base(messageBoard)
+    {
+    }
+
+    protected override void ExecuteCore(Message messageData)
+    {
+        OnMessage(new HelloConsoleMessage("Hello", messageData));
+    }
+}
+```
+<details>
+<summary><strong>What are agents?</strong></summary>
+<p>
+Agents are the acting objects in the system. All logic is contained within agents and only agents should execute any logic. They need specific information in form of messages. In this example the agent needs the <code>InitializeMessage</code> as a trigger to execute its code. Additionally agents produce messages about the logic that was executed, containing the data that was generated. In this case the agent produces a <code>HelloConsoleMessage</code> with the data "Hello".
+</p>
+</details>
+
+World Message -> Parallel execution.
+ConsoleJoiner -> Best practices -> only one thing executed. Always mention all produced messages.
 
 # Further Resoures
 
