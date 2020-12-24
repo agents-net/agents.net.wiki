@@ -171,7 +171,6 @@ public class ConsoleMessageDisplayAgent : Agent
 
     public ConsoleMessageDisplayAgent(IMessageBoard messageBoard, Action terminateAction) : base(messageBoard)
     {
-        this.console = console;
         this.terminateAction = terminateAction;
     }
 
@@ -208,13 +207,24 @@ This will ensure that all Agents.Net message are logged - by setting the minimum
 
 3. Setup the agent community using the following code in the program's `main` method
 ```C#
-//Setup logging
-File.Delete("log.json");
-Log.Logger = new LoggerConfiguration()
-            .MinimumLevel.Verbose()
-            .WriteTo.Async(l => l.File(new CompactJsonFormatter(), "log.json"))
-            .CreateLogger();
+//Setup community
+using ManualResetEvent finishedEvent = new(false);
+IMessageBoard messageBoard = new MessageBoard();
+messageBoard.Register(new HelloAgent(messageBoard),
+                      new WorldAgent(messageBoard),
+                      new ConsoleMessageJoiner(messageBoard),
+                      new ConsoleMessageDisplayAgent(messageBoard,
+                                                     () => finishedEvent.Set()));
 ```
+
+4. Write start code in the program's `main` method
+```C#
+//Run
+messageBoard.Start();
+```
+
+5. Run the code
+<!-- Gif of execution-->
 
 # Further Resoures
 
