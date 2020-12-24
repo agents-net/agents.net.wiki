@@ -1,3 +1,4 @@
+<!-- TODO replace references to framework classes with links. -->
 In this guide you will learn all basics that are necessary to install and use Agents.Net. Additionally while going through the guide you will learn about the basic concepts used in Agents.Net like agents, messages and so on.
 
 # Concept
@@ -151,10 +152,13 @@ public class ConsoleMessageJoiner : Agent
 }
 ```
 <details>
-<summary><strong>What is implicit parallel execution?</strong></summary>
+<summary><strong>How to safely consume more than one message?</strong></summary>
 <p>
-<!-- Add symbol for parallel execution - maybe a highlighted graph-->
-The agent framework allows for implicit parallel execution. In case of this scenario, the <code>HelloAgent</code> as well as the <code>WorldAgent</code> will react on the <code>InitializeMessage</code> that is send, when the message board starts. That means both agents can do their work parallel, although no code explicitly specifies that they can. The message board is designed in a way that these accidental potentials for parallel execution are used - meaning both agents will run parallel.
+<!-- Add symbol for collector/joiner-->
+The class above does consume two messages <code>HelloConsoleMessage</code> and <code>WorldConsoleMessage</code>. It is impossible to tell when an agent receives a specific message. It is possible to publish 1.000 messages at once. But the order in which they are executed is completely dependent on the whims of the <code>ThreadPool</code>. Additionally, it is possible that any agent object executes multiple messages parallel. Because of that it is important to be extra careful, when storing something as a state of an agent. Agents.Net comes with two helper classes for this case: <code>MessageCollector</code> and <code>MessageAggregator</code>. In this scenario we will only use the <code>MessageCollector</code> to safely collect the two consumed messages. Only when both messages were received, the passed action will be executed.
+</p>
+<p>
+In this example we see the definition for the predecessor messages. In the first two agents above there was only one predecessor message - <code>InitializeMessage</code>. Now with the collector, the message has two predecessor message <code>HelloConsoleMessage</code> and <code>WorldConsoleMessage</code>. The predecessors are important, because the message domain is derived from the predecessors. Message domains are not scope of this guide.
 </p>
 </details>
 
