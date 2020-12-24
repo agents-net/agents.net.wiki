@@ -47,15 +47,15 @@ dotnet add package Agents.Net
 ### Creating messages
 Create the message classes `HelloConsoleMessage`, `WorldConsoleMessage` and `ConsoleMessageCreated` with the following content
 ```C#
-public class &lt;MessageName&gt;: Message
+public class <MessageName>: Message
 {
-    public &lt;MessageName&gt;(string message, Message predecessorMessage)
+    public <MessageName>(string message, Message predecessorMessage)
 		: base(predecessorMessage)
     {
         Message = message;
     }
 
-    public &lt;MessageName&gt;(string message, IEnumerable<Message> predecessorMessages)
+    public <MessageName>(string message, IEnumerable<Message> predecessorMessages)
 		: base(predecessorMessages)
     {
         Message = message;
