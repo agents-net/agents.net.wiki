@@ -44,17 +44,17 @@ dotnet add package Agents.Net
 [[/images/ImplementHelloAgent.gif|Implementing HelloAgent]]
 
 ### Creating messages
-1. Create the class `HelloConsoleMessage` with the following content
+Create the message classes `HelloConsoleMessage`, `WorldConsoleMessage` and `ConsoleMessageCreated` with the following content
 ```C#
-public class HelloConsoleMessage : Message
+public class &lt;MessageName&gt;: Message
 {
-    public HelloConsoleMessage(string message, Message predecessorMessage)
+    public &lt;MessageName&gt;(string message, Message predecessorMessage)
 		: base(predecessorMessage)
     {
         Message = message;
     }
 
-    public HelloConsoleMessage(string message, IEnumerable<Message> predecessorMessages)
+    public &lt;MessageName&gt;(string message, IEnumerable<Message> predecessorMessages)
 		: base(predecessorMessages)
     {
         Message = message;
@@ -71,59 +71,10 @@ public class HelloConsoleMessage : Message
 <details>
 <summary><strong>What are messages?</strong></summary>
 <p>
-Messages are the communication/data objects that are passed between agents. Agents never interact directly with each other. All messages - except the <code>InitializeMessage</code> - have one or more predecessor messages. These are the messages that lead to actual instance. More on that later in an example. Each message can contain additional information beside their semantical one - meaning the information that is transfered by their type. In this example the <code>HelloConsoleMessage</code> has the <code>Message</code> property as an additional information. In the <code>DataToString</code> method the additional information are stringified. This is useful to have better logs - more on that later too.
+<!-- Add symbol for messages -->
+Messages are the communication/data objects that are passed between agents. Agents never interact directly with each other. All messages - except the <code>InitializeMessage</code> - have one or more predecessor messages. These are the messages that led to the current instance. More on that later in an example. Each message can contain additional information beside their semantical one - meaning the information that is transfered by their type. In this example the messages have the <code>Message</code> property as an additional information. In the <code>DataToString</code> method the additional information are stringyfied. This is useful to have better logs - more on that later too.
 </p>
 </details>
-
-2. Create the class `WorldConsoleMessage` with the following content
-```C#
-public class WorldConsoleMessage : Message
-{
-    public WorldConsoleMessage(string message, Message predecessorMessage)
-        : base(predecessorMessage)
-    {
-        Message = message;
-    }
-
-    public WorldConsoleMessage(string message, IEnumerable<Message> predecessorMessages)
-        : base(predecessorMessages)
-    {
-        Message = message;
-    }
-
-    public string Message { get; }
-
-    protected override string DataToString()
-    {
-        return $"{nameof(Message)}: {Message}";
-    }
-}
-```
-
-3. Create the class `ConsoleMessageCreated` with the following content
-```C#
-public class ConsoleMessageCreated : Message
-{
-    public ConsoleMessageCreated(string message, Message predecessorMessage)
-		: base(predecessorMessage)
-    {
-        Message = message;
-    }
-
-    public ConsoleMessageCreated(string message, IEnumerable<Message> predecessorMessages)
-		: base(predecessorMessages)
-    {
-        Message = message;
-    }
-
-    public string Message { get; }
-
-    protected override string DataToString()
-    {
-        return $"{nameof(Message)}: {Message}";
-    }
-}
-```
 
 ### Creating Agents
 1. Create the class `HelloAgent` with the following content
@@ -145,7 +96,65 @@ public class HelloAgent : Agent
 <details>
 <summary><strong>What are agents?</strong></summary>
 <p>
+<!-- Add symbol for agents-->
 Agents are the acting objects in the system. All logic is contained within agents and only agents should execute any logic. They need specific information in form of messages. In this example the agent needs the <code>InitializeMessage</code> as a trigger to execute its code. Additionally agents produce messages about the logic that was executed, containing the data that was generated. In this case the agent produces a <code>HelloConsoleMessage</code> with the data "Hello".
+</p>
+</details>
+
+2. Create the class `WorldAgent` with the following content
+```C#
+[Consumes(typeof(InitializeMessage))]
+[Produces(typeof(WorldConsoleMessage))]
+public class WorldAgent : Agent
+{
+    public WorldAgent(IMessageBoard messageBoard) : base(messageBoard)
+    {
+    }
+
+    protected override void ExecuteCore(Message messageData)
+    {
+        OnMessage(new WorldConsoleMessage("World", messageData));
+    }
+}
+```
+<details>
+<summary><strong>What is implicit parallel execution?</strong></summary>
+<p>
+<!-- Add symbol for parallel execution - maybe a highlighted graph-->
+The agent framework allows for implicit parallel execution. In case of this scenario, the <code>HelloAgent</code> as well as the <code>WorldAgent</code> will react on the <code>InitializeMessage</code> that is send, when the message board starts. That means both agents can do their work parallel, although no code explicitly specifies that they can. The message board is designed in a way that these accidental potentials for parallel execution are used - meaning both agents will run parallel.
+</p>
+</details>
+
+3. Create the class `ConsoleMessageJoiner` with the following content
+```C#
+[Consumes(typeof(WorldConsoleMessage))]
+[Consumes(typeof(HelloConsoleMessage))]
+[Produces(typeof(ConsoleMessageCreated))]
+public class ConsoleMessageJoiner : Agent
+{
+    private readonly MessageCollector<HelloConsoleMessage, WorldConsoleMessage> collector;
+
+    public ConsoleMessageJoiner(IMessageBoard messageBoard) : base(messageBoard)
+    {
+        collector = new MessageCollector<HelloConsoleMessage, WorldConsoleMessage>(OnMessagesCollected);
+    }
+
+    private void OnMessagesCollected(MessageCollection<HelloConsoleMessage, WorldConsoleMessage> set)
+    {
+        OnMessage(new ConsoleMessageCreated($"{set.Message1.Message} {set.Message2.Message}", set));
+    }
+
+    protected override void ExecuteCore(Message messageData)
+    {
+        collector.Push(messageData);
+    }
+}
+```
+<details>
+<summary><strong>What is implicit parallel execution?</strong></summary>
+<p>
+<!-- Add symbol for parallel execution - maybe a highlighted graph-->
+The agent framework allows for implicit parallel execution. In case of this scenario, the <code>HelloAgent</code> as well as the <code>WorldAgent</code> will react on the <code>InitializeMessage</code> that is send, when the message board starts. That means both agents can do their work parallel, although no code explicitly specifies that they can. The message board is designed in a way that these accidental potentials for parallel execution are used - meaning both agents will run parallel.
 </p>
 </details>
 
