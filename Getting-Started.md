@@ -11,6 +11,7 @@ In this guide you will learn all basics that are necessary to install and use Ag
     + [Creating messages](#creating-messages)
     + [Creating Agents](#creating-agents)
     + [Gluing it all together](#gluing-it-all-together)
+  * [Execute the program](#execute-the-program)
 - [Further Resources](#further-resources)
 
 # Concept
@@ -237,7 +238,7 @@ messageBoard.Register(new HelloAgent(messageBoard),
 messageBoard.Start();
 ```
 
-5. Run the code
+## Execute the program
 [[/images/ExecuteHelloWorld.gif|Executing Hello World]]
 
 <details>
