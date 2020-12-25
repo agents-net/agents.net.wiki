@@ -1,6 +1,18 @@
 <!-- TODO replace references to framework classes with links. -->
 In this guide you will learn all basics that are necessary to install and use Agents.Net. Additionally while going through the guide you will learn about the basic concepts used in Agents.Net like agents, messages and so on.
 
+# Contents
+- [Concept](#concept)
+- [Installation](#installation)
+- [Scenario](#scenario)
+- [Implementation](#implementation)
+  * [Preparation](#preparation)
+  * [Implementing the community](#implementing-the-community)
+    + [Creating messages](#creating-messages)
+    + [Creating Agents](#creating-agents)
+    + [Gluing it all together](#gluing-it-all-together)
+- [Further Resources](#further-resources)
+
 # Concept
 [[/images/Agents.Net.Concept.gif|Agents.Net Concept]]
 
@@ -45,6 +57,7 @@ dotnet add package Agents.Net
 [[/images/ImplementHelloAgent.gif|Implementing HelloAgent]]
 
 ### Creating messages
+[[/images/HelloWorldMessages.png|Hello World Messages]]
 Create the message classes `HelloConsoleMessage`, `WorldConsoleMessage` and `ConsoleMessageCreated` with the following content
 ```C#
 public class <MessageName>: Message
@@ -78,6 +91,7 @@ Messages are the communication/data objects that are passed between agents. Agen
 </details>
 
 ### Creating Agents
+[[/images/HelloWorldAgents.png|Hello World Agents]]
 1. Create the class `HelloAgent` with the following content
 ```C#
 [Consumes(typeof(InitializeMessage))]
