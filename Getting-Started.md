@@ -84,7 +84,7 @@ public class <MessageName>: Message
 }
 ```
 <details>
-<summary><strong>What are messages?</strong></summary>
+<summary>What are messages?</summary>
 <p><img src="https://github.com/agents-net/agents.net/wiki/images/Message.png"></p>
 <p>
 Messages are the communication/data objects that are passed between agents. Agents never interact directly with each other. All messages - except the <code>InitializeMessage</code> - have one or more predecessor messages. These are the messages that led to the current instance. More on that later in an example. Each message can contain additional information beside their semantical one - meaning the information that is transfered by their type. In this example the messages have the <code>Message</code> property as an additional information. In the <code>DataToString</code> method the additional information are stringyfied. This is useful to have better logs - more on that later too.
@@ -93,7 +93,8 @@ Messages are the communication/data objects that are passed between agents. Agen
 
 ### Creating Agents
 [[/images/HelloWorldAgents.png|Hello World Agents]]
-1. Create the class `HelloAgent` with the following content
+
+**1. Create the class `HelloAgent` with the following content**
 ```C#
 [Consumes(typeof(InitializeMessage))]
 [Produces(typeof(HelloConsoleMessage))]
@@ -110,14 +111,14 @@ public class HelloAgent : Agent
 }
 ```
 <details>
-<summary><strong>What are agents?</strong></summary>
+<summary>What are agents?</summary>
 <p><img src="https://github.com/agents-net/agents.net/blob/master/images/logo.png" width="100" height="100" alt="Agents.Net Logo"></p>
 <p>
 Agents are the acting objects in the system. All logic is contained within agents and only agents should execute any logic. They need specific information in form of messages. In this example the agent needs the <code>InitializeMessage</code> as a trigger to execute its code. Additionally agents produce messages about the logic that was executed, containing the data that was generated. In this case the agent produces a <code>HelloConsoleMessage</code> with the data "Hello".
 </p>
 </details>
 
-2. Create the class `WorldAgent` with the following content
+**2. Create the class `WorldAgent` with the following content**
 ```C#
 [Consumes(typeof(InitializeMessage))]
 [Produces(typeof(WorldConsoleMessage))]
@@ -134,14 +135,14 @@ public class WorldAgent : Agent
 }
 ```
 <details>
-<summary><strong>What is implicit parallel execution?</strong></summary>
+<summary>What is implicit parallel execution?</summary>
 <p><img src="https://github.com/agents-net/agents.net/wiki/images/ParallelExecution.png"></p>
 <p>
 The agent framework allows for implicit parallel execution. In case of this scenario, the <code>HelloAgent</code> as well as the <code>WorldAgent</code> will react on the <code>InitializeMessage</code> that is send, when the message board starts. That means both agents can do their work parallel, although no code explicitly specifies that they can. The message board is designed in a way that these accidental potentials for parallel execution are used - meaning both agents will run parallel.
 </p>
 </details>
 
-3. Create the class `ConsoleMessageJoiner` with the following content
+**3. Create the class `ConsoleMessageJoiner` with the following content**
 ```C#
 [Consumes(typeof(WorldConsoleMessage))]
 [Consumes(typeof(HelloConsoleMessage))]
@@ -167,7 +168,7 @@ public class ConsoleMessageJoiner : Agent
 }
 ```
 <details>
-<summary><strong>How to safely consume more than one message?</strong></summary>
+<summary>How to safely consume more than one message?</summary>
 <p><img src="https://github.com/agents-net/agents.net/wiki/images/Collector.png"></p>
 <p>
 The class above does consume two messages <code>HelloConsoleMessage</code> and <code>WorldConsoleMessage</code>. It is impossible to tell when an agent receives a specific message. It is possible to publish 1.000 messages at once. But the order in which they are executed is completely dependent on the whims of the <code>ThreadPool</code>. Additionally, it is possible that any agent object executes multiple messages parallel. Because of that it is important to be extra careful, when storing something as a state of an agent. Agents.Net comes with two helper classes for this case: <code>MessageCollector</code> and <code>MessageAggregator</code>. In this scenario we will only use the <code>MessageCollector</code> to safely collect the two consumed messages. Only when both messages were received, the passed action will be executed.
@@ -177,7 +178,7 @@ In this example we see the definition for the predecessor messages. In the first
 </p>
 </details>
 
-4. Create the class `ConsoleMessageDisplayAgent` with the following content
+**4. Create the class `ConsoleMessageDisplayAgent` with the following content**
 ```C#
 [Consumes(typeof(ConsoleMessageCreated))]
 public class ConsoleMessageDisplayAgent : Agent
@@ -200,7 +201,8 @@ This agent prints the message that was generated by the `ConsoleMessageJoiner` t
 
 ## Gluing it all together
 Here we will look at all the classes that are necessary to glue together all classes we created previously. For that we will not use a DI framework, as it is easier to show what we need to setup with this. Additionally we will configure [Serilog][serilog-website] to log the execution as this is important in order to "debug" Agents.Net.
-1. Add Serilog to the project
+
+**1. Add Serilog to the project**
 ```sh
 dotnet add package Serilog
 dotnet add package Serilog.Sinks.Async
@@ -208,7 +210,7 @@ dotnet add package Serilog.Sinks.File
 dotnet add package Serilog.Formatting.Compact
 ```
 
-2. Configure Serilog using the following code in the program's `main` method
+**2. Configure Serilog using the following code in the program's `main` method**
 ```C#
 //Setup logging
 File.Delete("log.json");
@@ -220,7 +222,7 @@ Log.Logger = new LoggerConfiguration()
 
 This will ensure that all Agents.Net message are logged - by setting the minimum level to verbose. Additionally this ensures that the impact on the execution time is minimal.
 
-3. Setup the agent community using the following code in the program's `main` method
+**3. Setup the agent community using the following code in the program's `main` method**
 ```C#
 //Setup community
 using ManualResetEvent finishedEvent = new(false);
@@ -232,7 +234,7 @@ messageBoard.Register(new HelloAgent(messageBoard),
                                                      () => finishedEvent.Set()));
 ```
 
-4. Write start code in the program's `main` method
+**4. Write start code in the program's `main` method**
 ```C#
 //Run
 messageBoard.Start();
@@ -242,7 +244,8 @@ messageBoard.Start();
 [[/images/ExecuteHelloWorld.gif|Executing Hello World]]
 
 <details>
-<summary><strong>Look into the execution log</strong></summary>
+<summary>Look into the execution log</summary>
+<br/>
 <p>
 Here is the execution log that was generated for the execution of the implemented HelloWorldApp:
 </p>
